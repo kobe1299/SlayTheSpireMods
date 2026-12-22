@@ -1,18 +1,15 @@
 Red: https://steamcommunity.com/sharedfiles/filedetails/?id=3032112884
-
 Green: https://steamcommunity.com/sharedfiles/filedetails/?id=3219969350
-
 Blue: https://steamcommunity.com/sharedfiles/filedetails/?id=2970853759
-
 Purple: https://steamcommunity.com/sharedfiles/filedetails/?id=3342218134
 
-You can localize these mods by translating the files shared here.
+You can localize these mods by translating these files.
 
-Localization can be applied locally, or shared if you show it to me.
+Localization can be applied locally, or shared if you share your files with me.
 
 # Card-Strings.json
 
-This file stores information about card titles and descriptions. A typical card looks like this:
+Card-Strings.json stores information about card titles and descriptions. A typical card looks like this:
 
 ```
 "kobeBlue:Foo": {
@@ -23,7 +20,7 @@ This file stores information about card titles and descriptions. A typical card 
 },
 ```
 
-To translate a card, translate every *** into your language.
+In order to translate a card, you need to translate every *** below.
 
 ```
 "kobeBlue:Foo": {
@@ -34,37 +31,37 @@ To translate a card, translate every *** into your language.
 },
 ```
 
-EXTENDED_DESCRIPTION here contains any additional text for non-standard use. Use cases include the hint message for Fathom, the block amount preview for Ward, and the "I can't play this" speech bubble for Decoy.
+EXTENDED_DESCRIPTION contains any additional text for non-standard use. Use cases include the hint message for Fathom, the block amount preview for Ward, and the "I can't play this" speech bubble for Decoy.
 
 
 ## Symbols
   Below are the special symbols used in card descriptions. Most symbols require a space before and after it to work.
 
   ```
-    [R] [G] [B] [W]: Red / Green / Blue / Purple Energy symbols. Each one of these is replaced with a single energy symbol.
+    [R] [G] [B] [W]: Red / Green / Blue / Purple Energy symbols. Each one of these will be replaced with a single energy symbol.
   
-    !D!: Damage value. The game calculate all damage modifiers and replace this with the correct value.
+    !D!: Damage value. The game applies all damage modifiers to the base damage and insert the final value here.
     
-    !B!: Block value
+    !B!: Block value.
 
     !M!: Miscellaneous numerical value, such as debuff duration and draw count
     
-    !kobeBlue:SecondMagic!: Same as above. Used when a card requires two types of values.
+    !kobeBlue:SecondMagic!: Same as above. Used when a card requires two types of special values.
     
-    *: Manual word highlight. A word prefixed with an asterisk is colored yellow. Keywords are highlighted automatically, so this is mainly for created cards like Shivs.
+    *: Manual word highlight. A word prefixed with an asterisk will be colored yellow. Keywords are highlighted automatically, so this is mainly for created cards like Shivs.
 
-    NL: Manual line break. These are optional and you can add/remove/relocate them however you want. Note that the game can handle long texts on its own.
+    NL: Manual line break. These are optional and you can add/remove/relocate them as needed. Note that the game can handle long texts on its own, so you're only going to use it to clean up awkward line breaks.
 ```
 
 ## Base Game Keywords
-A keyword is one of those special yellow words that brings up a popup when you hover over a card. In order for the game to recognize them, they must be formatted properly; each keyword must be capitalized, and must be separated from the rest of the text with spaces even in languages that normally do not use spaces.
+Base game keywords like Strength and Evoke are only recognized by the game when formatted properly; each keyword must be capitalized, and must be separated from the rest of the text with spaces, even in languages that normally do not use spaces.
 
 If a keyword consists of two words in your language, replace the space with \u00A0.
 Example: ```Translated\u00A0Keyword```
 
 # Keyword-Strings.json
 
-Modded keywords are defined in Keyword-String.json and work differently from base game ones. The English version of this mod series uses two modded keywords (Deck and Common) because the text box was too small. It's completely fine to leave this file empty if you can explain a card within its text box. On the other hand, you can create your own keywords if you need to.
+Modded keywords are defined in Keyword-String.json and work differently from base game keywords. The English version of this mod series uses two modded keywords (Deck and Common) because the text box was too small. It's completely fine to leave this file empty if you can explain those cards within their text boxes. You can also create your own keywords if you need to.
 
 I actually know very little about how this work, so I'm just quoting the [template mod](https://github.com/Gremious/StS-DefaultModBase/blob/master/theDefault/src/main/java/theDefault/DefaultMod.java) I used. [This page](https://github.com/Gremious/StS-DefaultModBase/blob/master/theDefault/src/main/resources/theDefaultResources/localization/eng/DefaultMod-Keyword-Strings.json) might be helpful as well.
 
@@ -77,7 +74,7 @@ I actually know very little about how this work, so I'm just quoting the [templa
 
 # Power-Strings.json
 
-In the code, buffs and debuffs are called Powers (not to be confused with the card type). This file describes what to show on modded power tooltips. Each tooltip consists of multiple strings so the game can deal with plurals, and insert/update numbers when buffs/debuffs are applied/stacked. Since the order of those numbers is immutable, you will need to adapt your translation to fit the English format.
+Internally, buffs and debuffs are called Powers (not to be confused with the card type). Power-Strings.json describes what to show on modded power tooltips. Each tooltip consists of multiple strings so the game can deal with plurals, and insert/update numbers when buffs/debuffs are applied/stacked. Since the order of those numbers is immutable, you will need to adapt your translation to fit the English format.
 
 ## Symbols
 Power tooltips use different symbols from card descriptions:
@@ -91,8 +88,7 @@ Power tooltips use different symbols from card descriptions:
 
 # Applying Localization
 
-You can apply your localization without publishing it.
-
+You can apply your localization locally.
 Locate the directory the mod is installed to, and place all three files in ```...\Steam\steamapps\workshop\content\[modID]\[language]``` folder. Files must be UTF-8 encoded.
 
 Language code:
@@ -117,7 +113,7 @@ Language code:
   Serbian: srp
   Thai: tha
   Turkish: tur
-  Ukranian: ukr
+  Ukrainian: ukr
   Vietnamese: vie
   Chinese (Simplified): zhs
   Chinese (Traditional): zht

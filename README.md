@@ -8,8 +8,6 @@ Purple: https://steamcommunity.com/sharedfiles/filedetails/?id=3342218134
 
 You can localize these mods by translating these files.
 
-Localization can be applied locally, or shared if you share your files with me.
-
 # Card-Strings.json
 
 Card-Strings.json stores information about card titles and descriptions. A typical card looks like this:
